@@ -1,45 +1,151 @@
-<!DOCTYPE html>                                   
+<!DOCTYPE html>
 <html lang="en">
-<head>                                            
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ivan Hinojos | Software Engineer</title>
-  <link rel="stylesheet" href="style.css">          
+  <meta name="description" content="Ivan Hinojos, Computer Science undergrad at New Mexico State University.">
+  <title>Ivan Hinojos | Computer Science Undergrad</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>                                            
+<body>
 
-  <header>
-    <h1>Ivan Hinojos</h1>
-    <p>Software Engineer</p>
-    <p>Hello, my name is Ivan Hinojos and I'm currently pursuing my Bachelor's degree in
-      Computer Science at New Mexico State University, graduating Fall 2027.</p>
-    <nav>
-      <a href="https://github.com/ivanhin0024">GitHub</a>
-      <a href="https://www.linkedin.com/in/ivan-hinojos-cs/">LinkedIn</a>
-      <a href="mailto:ivanhinojos9@gmail.com">Email</a>
-    </nav>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Ivan Hinojos</h1>
+      <p class="role">Computer Science Undergrad</p>
+      <nav aria-label="Contact and social links">
+        <a href="mailto:ivanhinojos9@gmail.com">Email</a>
+        <a href="https://github.com/ivanhin0024">GitHub</a>
+        <a href="https://www.linkedin.com/in/ivan-hinojos-cs/">LinkedIn</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>Projects</h2>
+    <section class="education">
+      <div class="pin">
+        <h2>Education</h2>
+        <p class="statement">
+          <span style="--i:0">Bachelor’s</span>
+          <span style="--i:1">degree</span>
+          <span style="--i:2">in</span>
+          <span style="--i:3">Computer</span>
+          <span style="--i:4">Science</span>
+          <span style="--i:5">at</span>
+          <span style="--i:6">New</span>
+          <span style="--i:7">Mexico</span>
+          <span style="--i:8">State</span>
+          <span style="--i:9">University.</span>
+        </p>
+        <p class="when">Graduating Fall 2027</p>
+      </div>
+    </section>
+
+    <section class="experience">
+      <h2>Experience</h2>
 
       <article>
-        <h3>ZiaMet Public Weather Interface</h3>
-        <p>At my current job, I'm developing a public weather interface that displays a map of all weather
-          stations across New Mexico and shows weather information for each station.</p>
-        <p>Built with: HTML, CSS, JavaScript, Flask, CouchDB, Leaflet, Chart.js</p>
+        <div class="job">
+          <h3>Plant and Environmental Sciences, NMSU</h3>
+          <p class="when">Sept. 2024 – Present</p>
+        </div>
+        <ul>
+          <li>Set up and maintain multiple weather stations across the state to ensure accurate and consistent data collection</li>
+          <li>Collaborate with a mentor to design and develop an employee website portal from scratch using Flask, CouchDB, HTML, and Python</li>
+          <li>Developed a full-stack public weather website using Flask, CouchDB, HTML, CSS, JavaScript, and JSON, integrating real-time
+            data from weather stations and presenting it through interactive maps and charts using Leaflet and Chart.js</li>
+        </ul>
       </article>
 
       <article>
-        <h3>NMCC Field Operations Portal</h3>     
-        <p>A private website for my workplace that lets users upload and manage maintenance logs and photos
-          for weather stations to CouchDB.</p>
-        <p>Built with: HTML, CSS, JavaScript, Flask, CouchDB, Jinja2</p>
+        <div class="job">
+          <h3>CodePath Tech Exchange</h3>
+          <p class="when">Dec. 2025 – May 2026</p>
+        </div>
+        <ul>
+          <li>Studied algorithms, system design, and career prep taught by working software engineers</li>
+          <li>Built interview-ready skills through algorithm drills and practical system design exercises</li>
+          <li>Practiced real-world engineering thinking by turning ambiguous problems into clear
+            requirements, design, and trade-offs (latency, scalability, reliability)</li>
+          <li>Learned how to use LLMs to write efficient code and documentation in real-world scenarios</li>
+        </ul>
+      </article>
+
+      <article>
+        <div class="job">
+          <h3>Summer REU Internship, New Mexico Tech</h3>
+          <p class="when">May 2024 – Aug. 2024</p>
+        </div>
+        <ul>
+          <li>Conducted a project on semi-supervised outlier detection for anomaly detection in Industrial Control Systems</li>
+          <li>Applied semi-supervised outlier detection algorithms to detect anomalies in water SCADA systems using Python
+            and the PyOD toolkit</li>
+          <li>Trained and tested detection models using the Secure Water Treatment (SWaT) dataset</li>
+          <li>Gained experience in cybersecurity research, wrote a report about my findings, and made a poster explaining my research</li>
+        </ul>
       </article>
     </section>
 
-    <section>
+    <section class="projects">
+      <h2>Projects</h2>
+
+      <article>
+        <div>
+          <h3>ZiaMet Public Weather Interface</h3>
+          <p>A public weather interface that maps every weather station across New Mexico and shows
+            weather information for each one.</p>
+          <p class="built">Built with HTML, CSS, JavaScript, Flask, CouchDB, Leaflet, Chart.js</p>
+        </div>
+        <svg class="art" viewBox="-4 -4 188 212" aria-hidden="true">
+          <path class="state" d="M0 0H180L178 180H72L75 188H25V204H0Z"/>
+          <path class="isobar" d="M0 34C50 60 110 6 180 30M0 80C60 104 110 46 180 72M0 126C60 146 120 92 179 116M0 170C50 178 120 138 178 156"/>
+          <circle cx="68" cy="169" r="3.5"/>
+          <circle cx="71" cy="69" r="3.5"/>
+          <circle cx="92" cy="47" r="3.5"/>
+          <circle cx="135" cy="130" r="3.5"/>
+          <circle cx="25" cy="10" r="3.5"/>
+          <circle cx="9" cy="53" r="3.5"/>
+          <circle cx="174" cy="94" r="3.5"/>
+          <circle cx="143" cy="165" r="3.5"/>
+          <circle cx="23" cy="152" r="3.5"/>
+          <circle cx="64" cy="106" r="3.5"/>
+          <circle cx="103" cy="21" r="3.5"/>
+          <circle cx="158" cy="66" r="3.5"/>
+          <circle cx="92" cy="148" r="3.5"/>
+        </svg>
+      </article>
+
+      <article>
+        <div>
+          <h3>NMCC Field Operations Portal</h3>
+          <p>A private website for my workplace that lets users upload and manage maintenance logs and photos
+            for weather stations to CouchDB.</p>
+          <p class="built">Built with HTML, CSS, JavaScript, Flask, CouchDB, Jinja2</p>
+        </div>
+        <svg class="art" viewBox="0 0 200 192" aria-hidden="true">
+          <rect class="row" x="0" y="0" width="200" height="56" rx="10"/>
+          <rect class="photo" x="8" y="8" width="48" height="40" rx="5"/>
+          <path class="mast" d="M32 42V18M24 22H40M25 42L32 30L39 42"/>
+          <path class="line" d="M70 20H176M70 36H136"/>
+          <rect class="row" x="0" y="68" width="200" height="56" rx="10"/>
+          <rect class="photo" x="8" y="76" width="48" height="40" rx="5"/>
+          <path class="mast" d="M32 110V86M24 90H40M25 110L32 98L39 110"/>
+          <path class="line" d="M70 88H176M70 104H136"/>
+          <rect class="row" x="0" y="136" width="200" height="56" rx="10"/>
+          <rect class="photo" x="8" y="144" width="48" height="40" rx="5"/>
+          <path class="mast" d="M32 178V154M24 158H40M25 178L32 166L39 178"/>
+          <path class="line" d="M70 156H176M70 172H136"/>
+        </svg>
+      </article>
+    </section>
+
+    <section class="github" hidden>
+      <h2><span id="total"></span> contributions in the last year</h2>
+      <div class="calendar" role="img" aria-label="GitHub contributions by day for the last year"></div>
+      <p><a href="https://github.com/ivanhin0024">See my GitHub</a></p>
+    </section>
+
+    <section class="skills">
       <h2>Skills</h2>
       <ul>
         <li>Python</li>
@@ -50,51 +156,41 @@
         <li>Git</li>
       </ul>
     </section>
-
-    
-    <section>
-      <h2>Experience</h2>
-
-      <article>
-        <h3>Plant and Environmental Sciences, NMSU</h3>
-        <p>Sept. 2024 – Present</p>
-        <ul>
-          <li>Set up and maintain multiple weather stations across the state to ensure accurate and consistent data collection</li>
-          <li>Collaborate with a mentor to design and develop an employee website portal from scratch using Flask, CouchDB, HTML, and Python</li>
-          <li>Developed a full-stack public weather website using Flask, CouchDB, HTML, CSS, JavaScript, and JSON, integrating real-time
-            data from weather stations and presenting it through interactive maps and charts using Leaflet and Chart.js</li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>CodePath Tech Exchange</h3>
-        <p>Dec. 2025 – May 2026</p>
-        <ul>
-          <li>Algorithms, System Design, and career prep taught by working Software Engineers</li>
-          <li>Building interview-ready skills through algorithm drills and practical system design exercises</li>
-          <li>Practicing real-world engineering thinking by turning ambiguous problems into clear
-            requirements, design, and trade-offs (latency, scalability, reliability)</li>
-          <li>Learning how to use LLMs to write efficient code and documentation in real-world scenarios</li>
-        </ul>
-      </article>
-
-      <article>
-        <h3>Summer REU Internship, New Mexico Tech</h3>
-        <p>May 2024 – Aug. 2024</p>
-        <ul>
-          <li>Conducted a project on semi-supervised outlier detection for anomaly detection in Industrial Control Systems</li>
-          <li>Applied semi-supervised outlier detection algorithms to detect anomalies in water SCADA systems using Python
-            and the PyOD toolkit</li>
-          <li>Trained and tested detection models using the Secure Water Treatment (SWaT) dataset</li>
-          <li>Gained experience in cybersecurity research, wrote a report about my findings, and made a poster explaining my research</li>
-        </ul>
-      </article>
-    </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Ivan Hinojos</p>                 
+    <p>&copy; 2026 Ivan Hinojos</p>
   </footer>
 
-</body>                                           
+  <script>
+    // shortcut: relies on a free third-party API and stays hidden if it is down; use a scheduled GitHub Action if that happens often
+    fetch('https://github-contributions-api.jogruber.de/v4/ivanhin0024?y=last')
+      .then(response => {
+        if (!response.ok) throw new Error(`GitHub calendar: HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(({ total, contributions }) => {
+        const calendar = document.querySelector('.calendar');
+        // Dates are plain YYYY-MM-DD, so stay in UTC to keep the weekday right everywhere
+        const offset = new Date(contributions[0].date).getUTCDay();
+        contributions.forEach(({ date, count, level }, i) => {
+          const column = Math.floor((i + offset) / 7) + 1;
+          const day = document.createElement('i');
+          day.dataset.level = level;
+          day.title = `${date}: ${count} contribution${count === 1 ? '' : 's'}`;
+          day.style.gridArea = `${(i + offset) % 7 + 2} / ${column}`;
+          calendar.append(day);
+          if (date.endsWith('-01')) {
+            const month = document.createElement('span');
+            month.textContent = new Date(date).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+            month.style.gridArea = `1 / ${column}`;
+            calendar.append(month);
+          }
+        });
+        document.querySelector('#total').textContent = total.lastYear;
+        document.querySelector('.github').hidden = false;
+      })
+      .catch(console.error);
+  </script>
+</body>
 </html>

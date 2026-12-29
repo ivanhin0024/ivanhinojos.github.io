@@ -1,42 +1,470 @@
 :root {
-
     --bg: #0b0d14;
     --text: #c0ced9;
-    --heading: #ffffff; 
+    --heading: #ffffff;
     --accent: #4fd1c5;
+    --panel: #161b26;
+    color-scheme: dark;
+}
 
+* {
+    box-sizing: border-box;
 }
 
 body {
-    margin: 0; 
-    background-color: var(--bg); 
+    margin: 0;
+    background-color: var(--bg);
     color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6; 
+    font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.6;
 }
 
-header, 
-main,
-footer {
-
-    max-height: 800px;
-    margin: 0 auto; 
-    padding: 0 24px;
-
+main {
+    overflow-x: clip;
 }
 
 h1,
 h2,
 h3 {
-    color: var(--heading)
+    margin: 0;
+    color: var(--heading);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+h3 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
 }
 
 a {
     color: var(--accent);
-    text-decoration: none; 
-
+    text-decoration: none;
 }
 
 a:hover {
     text-decoration: underline;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 6px;
+}
+
+section,
+footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+section {
+    margin-bottom: clamp(8rem, 20vw, 14rem);
+}
+
+.when {
+    margin: 0.75rem 0 0;
+    color: var(--accent);
+}
+
+/* Hero: rings echo the isobars on a weather map */
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px;
+    overflow: clip;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    /* Fades are painted on top instead of using mask-image, which is slow to animate */
+    background:
+        radial-gradient(closest-side, rgb(79 209 197 / 0.2), transparent 60%),
+        radial-gradient(closest-side, var(--bg) 30%, transparent 60%, var(--bg)),
+        repeating-radial-gradient(ellipse 60% 45% at 50% 50%, transparent 0 9%, rgb(79 209 197 / 0.5) 9.2% 9.35%, transparent 9.6% 10%);
+    transform: rotate(-14deg);
+}
+
+.hero-content {
+    position: relative;
+}
+
+h1 {
+    font-size: clamp(3.25rem, 13vw, 10rem);
+    padding: 0 0.06em 0.15em;
+    background: linear-gradient(100deg, var(--heading) 45%, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+.role {
+    margin: 0.5rem 0 2rem;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    font-size: 1.25rem;
+}
+
+/* Education */
+.statement {
+    margin: 1.5rem 0;
+    color: var(--heading);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.education h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.education .when {
+    font-size: 1.5rem;
+}
+
+/* Experience */
+.experience article {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 2rem 4rem;
+    margin-top: clamp(5rem, 12vw, 9rem);
+}
+
+.job {
+    position: sticky;
+    top: 20vh;
+    align-self: start;
+}
+
+.experience ul {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2rem;
+    list-style: none;
+}
+
+/* Track, and the line that fills it on scroll */
+.experience ul::before,
+.experience ul::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--panel);
+}
+
+.experience ul::after {
+    background: var(--accent);
+    transform-origin: top;
+}
+
+.experience li:last-child {
+    margin-bottom: 0;
+}
+
+.experience li:not(:last-child) {
+    margin-bottom: 2.5rem;
+}
+
+.experience li {
+    font-size: 1.375rem;
+    line-height: 1.5;
+}
+
+/* Projects */
+.projects article {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding: clamp(2rem, 6vw, 5rem);
+    border-radius: 32px;
+    background: var(--panel);
+}
+
+.art {
+    width: 100%;
+    max-height: 46vh;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.state { fill: #3dbbb0; stroke: #04191a; }
+.isobar { stroke: rgb(4 25 26 / 0.3); }
+.art circle { fill: #04191a; }
+.row { fill: #222a39; }
+.photo { fill: #0f3d40; }
+.mast { stroke: var(--accent); }
+.line { stroke: #56637a; stroke-width: 6; }
+
+.projects article:first-of-type {
+    background: var(--accent);
+    color: #0b2a2a;
+}
+
+.projects article:first-of-type h3 {
+    color: #04191a;
+}
+
+.projects h3 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.projects p {
+    max-width: 36em;
+    margin: 1.5rem 0 0;
+    font-size: 1.25rem;
+}
+
+.projects .built {
+    font-size: 1rem;
+}
+
+/* GitHub calendar */
+.github h2 {
+    font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+.github h2 span {
+    color: var(--accent);
+}
+
+.calendar {
+    position: relative;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(1px, 0.35vw, 4px);
+    margin: 3rem 0 1.5rem;
+    overflow: clip;
+}
+
+.calendar i {
+    aspect-ratio: 1;
+    border-radius: 20%;
+    background: var(--panel);
+}
+
+.calendar i[data-level="1"] { background: #17524f; }
+.calendar i[data-level="2"] { background: #23817a; }
+.calendar i[data-level="3"] { background: #36aba1; }
+.calendar i[data-level="4"] { background: #7df0e5; }
+
+.calendar span {
+    width: 0;
+    font-size: clamp(0.625rem, 1.2vw, 0.875rem);
+    white-space: nowrap;
+}
+
+/* Skills */
+.skills ul {
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    color: var(--heading);
+    font-size: clamp(3rem, 11vw, 8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.skills li:nth-child(even) {
+    --from: -25vw;
+    color: var(--accent);
+    text-align: right;
+}
+
+footer {
+    padding-bottom: 2rem;
+    font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+    .experience article,
+    .projects article {
+        grid-template-columns: 1fr;
+    }
+
+    .art {
+        max-height: 240px;
+    }
+
+    .job {
+        position: static;
+    }
+}
+
+/* The second project slides over the first where a whole panel fits on screen */
+@media screen and (min-width: 721px) and (min-height: 700px) {
+    .projects article {
+        position: sticky;
+        top: 12vh;
+        min-height: 72vh;
+    }
+
+    .projects article:last-of-type {
+        top: calc(12vh + 20px);
+    }
+}
+
+/* Scroll animations. Only transform and opacity are animated, so scrolling stays smooth. Browsers without support, reduced motion and print get the plain page above. */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+        .hero {
+            view-timeline: --hero;
+        }
+
+        .hero-content {
+            animation: hero-leave linear both;
+            animation-timeline: --hero;
+            animation-range: exit 0% exit 85%;
+            will-change: transform, opacity;
+        }
+
+        .hero-content > * {
+            animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .role {
+            animation-delay: 0.12s;
+        }
+
+        .hero nav {
+            animation-delay: 0.24s;
+        }
+
+        .hero::before {
+            animation: rings-spread linear both;
+            animation-timeline: --hero;
+            animation-range: exit;
+            will-change: transform, opacity;
+        }
+
+        /* Pinned while the sentence fills in */
+        .education {
+            height: 220vh;
+            view-timeline: --education;
+        }
+
+        .pin {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100svh;
+        }
+
+        .statement span {
+            animation: light-up linear both;
+            animation-timeline: --education;
+            animation-range: contain calc(var(--i) * 7%) contain calc(var(--i) * 7% + 12%);
+        }
+
+        .education .when {
+            animation: rise linear both;
+            animation-timeline: --education;
+            animation-range: contain 70% contain 90%;
+        }
+
+        .experience h2,
+        .experience li,
+        .job,
+        .projects h2,
+        .github h2,
+        .skills h2 {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 30%;
+        }
+
+        .experience ul::after {
+            animation: draw-down linear both;
+            animation-timeline: view();
+            animation-range: cover 20% cover 70%;
+        }
+
+        /* A cover sliding off the calendar is one moving layer instead of 365 */
+        .calendar::after {
+            content: "";
+            position: absolute;
+            inset: 0 0 0 -10%;
+            background: linear-gradient(90deg, transparent, var(--bg) 9%);
+            animation: uncover linear both;
+            animation-timeline: view();
+            animation-range: entry 60% cover 55%;
+            pointer-events: none;
+        }
+
+        .projects article {
+            animation: grow linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 90%;
+        }
+
+        .skills li {
+            animation: slide linear both;
+            animation-timeline: view();
+            animation-range: entry;
+        }
+    }
+}
+
+@keyframes hero-leave {
+    to { opacity: 0; transform: translateY(35vh) scale(0.8); }
+}
+
+@keyframes rings-spread {
+    to { opacity: 0; transform: rotate(10deg) scale(1.4); }
+}
+
+@keyframes light-up {
+    from { opacity: 0.2; }
+}
+
+@keyframes draw-down {
+    from { transform: scaleY(0); }
+}
+
+@keyframes uncover {
+    to { transform: translateX(100%); }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(60px); }
+}
+
+@keyframes grow {
+    from { transform: scale(0.85); }
+}
+
+@keyframes slide {
+    from { opacity: 0; transform: translateX(var(--from, 25vw)); }
 }
