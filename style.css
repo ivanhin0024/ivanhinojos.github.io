@@ -199,7 +199,7 @@ nav {
     align-items: center;
     gap: 3rem;
     margin-top: 2.5rem;
-    padding: clamp(2rem, 6vw, 5rem);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(2rem, 6vw, 5rem);
     border-radius: 32px;
     background: var(--panel);
 }
@@ -213,13 +213,64 @@ nav {
     stroke-linejoin: round;
 }
 
-.state { fill: #3dbbb0; stroke: #04191a; }
-.isobar { stroke: rgb(4 25 26 / 0.3); }
-.art circle { fill: #04191a; }
 .row { fill: #222a39; }
 .photo { fill: #0f3d40; }
 .mast { stroke: var(--accent); }
 .line { stroke: #56637a; stroke-width: 6; }
+
+/* Screenshot, because the ZiaMet server does not allow embedding */
+.window {
+    overflow: hidden;
+    border-radius: 14px;
+    background: #04191a;
+    box-shadow: 0 24px 48px rgb(4 25 26 / 0.35);
+    font-size: 0.875rem;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.window:hover {
+    text-decoration: none;
+    transform: scale(1.02);
+}
+
+.window span {
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+.window img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.visit {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border-radius: 99px;
+    background: #04191a;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+}
+
+.projects article:first-of-type .visit:focus-visible {
+    outline-color: #04191a;
+    outline-offset: 3px;
+}
+
+.projects article:has(.window) {
+    grid-template-columns: 4fr 5fr;
+}
+
+.projects article:last-of-type {
+    background: #0f3d40;
+}
 
 .projects article:first-of-type {
     background: var(--accent);
@@ -231,13 +282,12 @@ nav {
 }
 
 .projects h3 {
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
 }
 
 .projects p {
     max-width: 36em;
-    margin: 1.5rem 0 0;
-    font-size: 1.25rem;
+    margin: 1.25rem 0 0;
 }
 
 .projects .built {
@@ -307,7 +357,8 @@ footer {
 
 @media (max-width: 720px) {
     .experience article,
-    .projects article {
+    .projects article,
+    .projects article:has(.window) {
         grid-template-columns: 1fr;
     }
 
@@ -320,7 +371,7 @@ footer {
     }
 }
 
-/* The second project slides over the first where a whole panel fits on screen */
+/* Each project slides over the one before it where a whole panel fits on screen */
 @media screen and (min-width: 721px) and (min-height: 700px) {
     .projects article {
         position: sticky;
@@ -328,8 +379,12 @@ footer {
         min-height: 72vh;
     }
 
-    .projects article:last-of-type {
+    .projects article:nth-of-type(2) {
         top: calc(12vh + 20px);
+    }
+
+    .projects article:nth-of-type(3) {
+        top: calc(12vh + 40px);
     }
 }
 
